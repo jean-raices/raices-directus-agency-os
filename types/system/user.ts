@@ -1,4 +1,5 @@
 import type { Role } from './role.js';
+import type { Tenant } from '../os';
 
 export interface User {
 	/** Unique identifier for the user. */
@@ -52,5 +53,6 @@ export interface User {
 	email_notifications: boolean | null;
 	company_info: string;
 	preferences_divider: string;
-	admin_divider: string;
+        admin_divider: string;
+        tenant_id?: (string | Tenant) | null;
 }

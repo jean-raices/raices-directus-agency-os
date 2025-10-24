@@ -14,11 +14,11 @@ const emit = defineEmits(['close']);
 const headers = useRequestHeaders(['cookie']);
 
 const actions = [
-	{
-		id: 'projects',
-		label: 'Go to Projects',
-		click: () => navigateTo('/portal/projects'),
-	},
+        {
+                id: 'deals',
+                label: 'Go to Deals',
+                click: () => navigateTo('/portal/deals'),
+        },
 	{
 		id: 'files',
 		label: 'Go to Files',
@@ -54,8 +54,8 @@ const groups = computed(() => {
 					const { data }: { data: GlobalSearchResult[] } = await $fetch('/api/portal/search', {
 						params: {
 							search: q,
-							collections: ['os_projects', 'os_tasks', 'os_invoices', 'help_articles'],
-						},
+                                                        collections: ['deals', 'os_tasks', 'os_invoices', 'help_articles'],
+                                                },
 						headers,
 					});
 

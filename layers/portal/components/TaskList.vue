@@ -1,6 +1,6 @@
 <script setup lang="ts">
 export interface TaskListProps {
-	projectId: string;
+        dealId: string;
 }
 
 const props = defineProps<TaskListProps>();
@@ -9,9 +9,9 @@ const {
 	data: tasks,
 	pending,
 	error,
-} = await useAsyncData(`${props.projectId}-tasks`, () => {
-	return useDirectus(
-		readItems('os_tasks', {
+} = await useAsyncData(`${props.dealId}-tasks`, () => {
+        return useDirectus(
+                readItems('os_tasks', {
 			fields: [
 				'*',
 				{
@@ -19,12 +19,12 @@ const {
 				},
 			],
 			filter: {
-				_and: [
-					{
-						project: {
-							_eq: props.projectId,
-						},
-					},
+                                _and: [
+                                        {
+                                                deal: {
+                                                        _eq: props.dealId,
+                                                },
+                                        },
 
 					{
 						is_visible_to_client: {

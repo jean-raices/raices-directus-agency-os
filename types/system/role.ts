@@ -1,4 +1,5 @@
 import type { User } from './user.js';
+import type { Tenant } from '../os';
 
 export interface Role {
 	/** Unique identifier for the role. */
@@ -14,8 +15,9 @@ export interface Role {
 	/** Whether or not this role enforces the use of 2FA. */
 	enforce_tfa: boolean;
 	/** Admin role. If true, skips all permission checks. */
-	admin_access: boolean;
-	/** The users in the role are allowed to use the app. */
-	app_access: boolean;
-	users: string | User[];
+        admin_access: boolean;
+        /** The users in the role are allowed to use the app. */
+        app_access: boolean;
+        users: string | User[];
+        tenant_id?: (string | Tenant) | null;
 }

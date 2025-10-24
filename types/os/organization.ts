@@ -1,11 +1,11 @@
 import type { User, File } from '../system';
-import type { OsPaymentTerm, Contact } from '../os';
+import type { OsPaymentTerm, Contact, Tenant } from '../os';
 
 export interface Organization {
-	id?: string;
-	status?: string;
-	user_created?: (string | User) | null;
-	date_created?: string | null;
+        id?: string;
+        status?: string;
+        user_created?: (string | User) | null;
+        date_created?: string | null;
 	user_updated?: (string | User) | null;
 	date_updated?: string | null;
 	name?: string | null;
@@ -20,11 +20,13 @@ export interface Organization {
 	owner?: (string | User) | null;
 	/** Company phone number */
 	phone?: string | null;
-	branding?: string;
-	contacts?: (string | OrganizationContact)[];
-	addresses?: (string | OrganizationAddress)[];
-	billing?: string;
-	stripe_customer_id?: string | null;
+        branding?: string;
+        contacts?: (string | OrganizationContact)[];
+        addresses?: (string | OrganizationAddress)[];
+        billing?: string;
+        stripe_customer_id?: string | null;
+        tenant_id?: (string | Tenant) | null;
+        extras?: Record<string, any> | null;
 }
 
 export interface OrganizationAddress {

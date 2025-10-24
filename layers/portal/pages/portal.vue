@@ -31,7 +31,7 @@ const sidebarNavigation = {
 	top: [
 		{ name: 'Search', click: () => (showCommandPalette.value = true), icon: 'material-symbols:search-rounded' },
 		{ name: 'Dashboard', href: '/portal', icon: 'material-symbols:home-outline-rounded' },
-		{ name: 'Projects', href: '/portal/projects', icon: 'material-symbols:tab-group-outline-rounded' },
+                { name: 'Deals', href: '/portal/deals', icon: 'material-symbols:tab-group-outline-rounded' },
 		{ name: 'Files', href: '/portal/files', icon: 'material-symbols:folder-outline-rounded' },
 		{ name: 'Billing', href: '/portal/billing', icon: 'material-symbols:attach-money-rounded' },
 		{ name: 'Account', href: '/portal/account', icon: 'material-symbols:account-circle-outline' },

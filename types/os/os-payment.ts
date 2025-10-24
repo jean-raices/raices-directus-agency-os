@@ -1,5 +1,5 @@
 import type { User } from '../system';
-import type { Organization, Contact, OsInvoice } from '../os';
+import type { Organization, Contact, OsInvoice, Tenant } from '../os';
 
 export interface OsPayment {
 	id?: string;
@@ -13,11 +13,12 @@ export interface OsPayment {
 	amount?: number | null;
 	stripe_payment_id?: string;
 	transaction_fee?: number | null;
-	organization?: (string | Organization) | null;
-	contact?: (string | Contact) | null;
-	invoice?: (string | OsInvoice) | null;
-	metadata?: object | null;
-	receipt_url?: string | null;
+        organization?: (string | Organization) | null;
+        contact?: (string | Contact) | null;
+        invoice?: (string | OsInvoice) | null;
+        metadata?: object | null;
+        receipt_url?: string | null;
+        tenant_id?: (string | Tenant) | null;
 }
 
 export interface OsPaymentTerm {

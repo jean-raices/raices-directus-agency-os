@@ -1,6 +1,6 @@
 <script setup lang="ts">
 export interface MessageListProps {
-	projectId: string;
+        dealId: string;
 }
 
 const props = defineProps<MessageListProps>();
@@ -11,16 +11,16 @@ const {
 	data: conversations,
 	pending,
 	error,
-} = await useAsyncData(`${props.projectId}-conversations`, () => {
-	return useDirectus(
-		readItems('conversations', {
-			filter: {
-				_and: [
-					{
-						item: {
-							_eq: props.projectId,
-						},
-					},
+} = await useAsyncData(`${props.dealId}-conversations`, () => {
+        return useDirectus(
+                readItems('conversations', {
+                        filter: {
+                                _and: [
+                                        {
+                                                item: {
+                                                        _eq: props.dealId,
+                                                },
+                                        },
 				],
 			},
 		}),

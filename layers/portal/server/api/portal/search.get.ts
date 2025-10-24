@@ -19,9 +19,9 @@ function mapEntity({
 		urlPattern = urlPattern.replace(':slug', entity.slug);
 	}
 
-	if (urlPattern.includes(':project')) {
-		urlPattern = urlPattern.replace(':project', entity.project);
-	}
+        if (urlPattern.includes(':deal')) {
+                urlPattern = urlPattern.replace(':deal', entity.deal ?? entity.id);
+        }
 
 	if (urlPattern.includes(':id')) {
 		urlPattern = urlPattern.replace(':id', entity.id);
@@ -48,25 +48,25 @@ function mapResults(collection: string, results: GlobalSearchResult[]) {
 				image: '',
 			}),
 
-		os_projects: (project: any) =>
-			mapEntity({
-				entity: project,
-				title: project.name,
-				type: 'project',
-				urlPattern: '/portal/projects/:id',
-				description: project.description,
-				image: project.image,
-			}),
+                deals: (deal: any) =>
+                        mapEntity({
+                                entity: deal,
+                                title: deal.name,
+                                type: 'deal',
+                                urlPattern: '/portal/deals/:id',
+                                description: deal.notes,
+                                image: '',
+                        }),
 
-		os_tasks: (task: any) =>
-			mapEntity({
-				entity: task,
-				title: task.name,
-				type: 'task',
-				urlPattern: '/portal/projects/:project/tasks',
-				description: task.description,
-				image: '',
-			}),
+                os_tasks: (task: any) =>
+                        mapEntity({
+                                entity: task,
+                                title: task.name,
+                                type: 'task',
+                                urlPattern: '/portal/deals/:deal/tasks',
+                                description: task.description,
+                                image: '',
+                        }),
 
 		os_invoices: (invoice: any) =>
 			mapEntity({
@@ -115,9 +115,9 @@ export default cachedEventHandler(
 			if (
 				!collections ||
 				!Array.isArray(collections) ||
-				collections.every(
-					(collection: string) => !['help_articles', 'os_projects', 'os_tasks', 'os_invoices'].includes(collection),
-				)
+                                collections.every(
+                                        (collection: string) => !['help_articles', 'deals', 'os_tasks', 'os_invoices'].includes(collection),
+                                )
 			) {
 				throw new Error('Invalid or missing collections param');
 			}

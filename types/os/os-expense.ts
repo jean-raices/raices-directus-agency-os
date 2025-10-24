@@ -1,5 +1,5 @@
 import type { File, User } from '../system';
-import type { OsProject, OsInvoiceItem } from '../os';
+import type { OsDeal, OsInvoiceItem, Tenant } from '../os';
 
 export interface OsExpense {
 	id?: string;
@@ -14,9 +14,10 @@ export interface OsExpense {
 	description?: string | null;
 	date?: string | null;
 	file?: (string | File) | null;
-	project?: (string | OsProject) | null;
-	is_billable?: boolean | null;
-	invoice_item?: (string | OsInvoiceItem) | null;
-	status?: string;
-	is_reimbursable?: boolean | null;
+        deal?: (string | OsDeal) | null;
+        is_billable?: boolean | null;
+        invoice_item?: (string | OsInvoiceItem) | null;
+        status?: string;
+        is_reimbursable?: boolean | null;
+        tenant_id?: (string | Tenant) | null;
 }

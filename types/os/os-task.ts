@@ -1,6 +1,6 @@
 import type { User } from '../system';
 import type { Form } from '../content';
-import type { OsProject } from '../os';
+import type { OsDeal } from '../os';
 
 export interface OsTaskFile {
 	id?: string;
@@ -17,7 +17,7 @@ export interface OsTask {
 	date_created?: string | null;
 	user_updated?: (string | User) | null;
 	date_updated?: string | null;
-	project?: (string | OsProject) | null;
+        deal?: (string | OsDeal) | null;
 	name?: string | null;
 	description?: string | null;
 	assigned_to?: (string | User) | null;

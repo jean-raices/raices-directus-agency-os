@@ -1,24 +1,26 @@
 import type { User } from '../system';
-import type { Organization, Contact, OsDeal } from './';
+import type { Organization, Contact, OsDeal, Tenant } from './';
 
 export interface OsActivity {
-	id?: string;
-	status?: string;
-	sort?: number | null;
-	user_created?: (string | User) | null;
-	date_created?: string | null;
-	user_updated?: (string | User) | null;
-	date_updated?: string | null;
-	deal?: (string | OsDeal) | null;
-	activity_type?: string | null;
-	activity_notes?: string | null;
-	name?: string | null;
-	organization?: (string | Organization) | null;
-	start_time?: string | null;
-	end_time?: string | null;
-	due_date?: string | null;
-	assigned_to?: (string | User) | null;
-	contacts?: (string | OsActivityContact)[];
+        id?: string;
+        status?: string;
+        sort?: number | null;
+        user_created?: (string | User) | null;
+        date_created?: string | null;
+        user_updated?: (string | User) | null;
+        date_updated?: string | null;
+        deal?: (string | OsDeal) | null;
+        activity_type?: string | null;
+        activity_notes?: string | null;
+        name?: string | null;
+        organization?: (string | Organization) | null;
+        start_time?: string | null;
+        end_time?: string | null;
+        due_date?: string | null;
+        assigned_to?: (string | User) | null;
+        contacts?: (string | OsActivityContact)[];
+        tenant_id?: (string | Tenant) | null;
+        extras?: Record<string, any> | null;
 }
 
 export interface OsActivityContact {
