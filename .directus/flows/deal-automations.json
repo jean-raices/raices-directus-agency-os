@@ -1,0 +1,228 @@
+{
+  "flows": [
+    {
+      "id": "a3f4cf2a-1b3e-4c6d-8a77-9bd4e0a9d2b1",
+      "name": "Raíces • Deal bootstrap",
+      "status": "active",
+      "trigger": {
+        "type": "event",
+        "scope": "items.create",
+        "options": {
+          "collection": "projects"
+        }
+      },
+      "operations": [
+        {
+          "id": "5a1d7c0b-a8e4-4138-93ea-1e7025f3a6b1",
+          "name": "Set tenant + defaults",
+          "type": "set-variable",
+          "options": {
+            "key": "payload",
+            "value": {
+              "$merge": [
+                "$trigger",
+                {
+                  "payload": {
+                    "$merge": [
+                      "$trigger.payload",
+                      {
+                        "tenant_id": "$accountability.user.tenant_id",
+                        "status": {
+                          "$ifNull": ["$trigger.payload.status", "open"]
+                        },
+                        "opened_at": {
+                          "$ifNull": ["$trigger.payload.opened_at", {"$now": true}]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "79d6969f-63f1-4c84-8c08-e847f2d3bf9c",
+          "name": "Attach pipeline by kind",
+          "type": "run-script",
+          "options": {
+            "script": "handle-trigger.js",
+            "payload": {
+              "kind": "$trigger.payload.kind",
+              "project": "$trigger.key",
+              "tenant": "$accountability.user.tenant_id"
+            },
+            "context": "assignPipeline"
+          }
+        },
+        {
+          "id": "3ee5f233-70f8-4207-98b2-3a2223f4f45c",
+          "name": "Create history row",
+          "type": "create-item",
+          "options": {
+            "collection": "deal_stage_history",
+            "payload": {
+              "project_id": "$trigger.key",
+              "to_stage_id": "$trigger.payload.stage_id",
+              "tenant_id": "$accountability.user.tenant_id",
+              "changed_by": "$accountability.user.id"
+            }
+          }
+        },
+        {
+          "id": "9f1f7484-6371-4f83-9c6f-c879911d6616",
+          "name": "Ensure primary property link",
+          "type": "conditional",
+          "options": {
+            "if": {
+              "$and": [
+                {"$ne": ["$trigger.payload.primary_property_id", null]}
+              ]
+            },
+            "then": {
+              "collection": "deal_properties",
+              "payload": {
+                "project_id": "$trigger.key",
+                "property_id": "$trigger.payload.primary_property_id",
+                "tenant_id": "$accountability.user.tenant_id",
+                "is_primary": true
+              },
+              "type": "create-item"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9a3fa13-7af5-4ae5-8c84-1a8f0a0b7a9f",
+      "name": "Raíces • Deal stage updates",
+      "status": "active",
+      "trigger": {
+        "type": "event",
+        "scope": "items.update",
+        "options": {
+          "collection": "projects",
+          "fields": ["stage_id", "status"]
+        }
+      },
+      "operations": [
+        {
+          "id": "a84f1e5c-947d-4a68-b1b9-0f6675cf6b21",
+          "name": "Append stage history",
+          "type": "create-item",
+          "options": {
+            "collection": "deal_stage_history",
+            "payload": {
+              "project_id": "$trigger.keys[0]",
+              "from_stage_id": "$trigger.payload.stage_id.$previous",
+              "to_stage_id": "$trigger.payload.stage_id.$current",
+              "tenant_id": "$accountability.user.tenant_id",
+              "changed_by": "$accountability.user.id"
+            }
+          }
+        },
+        {
+          "id": "6456baf1-8e35-4ebc-a3fb-9026813b5889",
+          "name": "Generate contract on contracting stage",
+          "type": "conditional",
+          "options": {
+            "if": {
+              "$eq": ["$trigger.payload.stage_id.$current", "c29d6328-f214-41c1-80db-749d70e887a9"]
+            },
+            "then": {
+              "collection": "contracts",
+              "payload": {
+                "project_id": "$trigger.keys[0]",
+                "tenant_id": "$accountability.user.tenant_id",
+                "status": "borrador",
+                "type": {
+                  "$if": {
+                    "$eq": ["$trigger.payload.kind", "captacion"],
+                    "then": "mandato",
+                    "else": "arriendo"
+                  }
+                }
+              },
+              "type": "create-item"
+            }
+          }
+        },
+        {
+          "id": "cc748f53-bf70-4b91-916f-4852d74615bf",
+          "name": "Handle won deals",
+          "type": "conditional",
+          "options": {
+            "if": {
+              "$eq": ["$trigger.payload.status.$current", "won"]
+            },
+            "then": {
+              "type": "run-script",
+              "script": "handle-trigger.js",
+              "payload": {
+                "project": "$trigger.keys[0]",
+                "tenant": "$accountability.user.tenant_id"
+              },
+              "context": "wonDeal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f918037-81a5-44db-92ab-9166b7642adb",
+      "name": "Raíces • Visit notifications",
+      "status": "active",
+      "trigger": {
+        "type": "event",
+        "scope": "items.create",
+        "options": {
+          "collection": "visit_records"
+        }
+      },
+      "operations": [
+        {
+          "id": "f2f53b0e-2297-4c93-9bb5-8a5a3c54765f",
+          "name": "Dispatch webhook",
+          "type": "request",
+          "options": {
+            "method": "POST",
+            "url": "$env.N8N_WEBHOOK_VISITS",
+            "body": {
+              "id": "$trigger.key",
+              "tenant": "$accountability.user.tenant_id",
+              "payload": "$trigger.payload"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2d06f4c-0663-4c1a-8b44-6386f620a8cb",
+      "name": "Raíces • Listing sync",
+      "status": "active",
+      "trigger": {
+        "type": "event",
+        "scope": "items.upsert",
+        "options": {
+          "collection": "listings"
+        }
+      },
+      "operations": [
+        {
+          "id": "96bc50f6-f0d2-4fd0-bd8e-99696a90df42",
+          "name": "Emit portal payload",
+          "type": "request",
+          "options": {
+            "method": "POST",
+            "url": "$env.N8N_WEBHOOK_LISTINGS",
+            "body": {
+              "id": "$trigger.key",
+              "tenant": "$accountability.user.tenant_id",
+              "payload": "$trigger.payload"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

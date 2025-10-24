@@ -48,15 +48,60 @@ function mapResults(collection: string, results: GlobalSearchResult[]) {
 				image: '',
 			}),
 
-		os_projects: (project: any) =>
-			mapEntity({
-				entity: project,
-				title: project.name,
-				type: 'project',
-				urlPattern: '/portal/projects/:id',
-				description: project.description,
-				image: project.image,
-			}),
+                os_projects: (project: any) =>
+                        mapEntity({
+                                entity: project,
+                                title: project.name,
+                                type: 'project',
+                                urlPattern: '/portal/projects/:id',
+                                description: project.description,
+                                image: project.image,
+                        }),
+
+                projects: (deal: any) =>
+                        mapEntity({
+                                entity: deal,
+                                title: deal.name,
+                                type: 'deal',
+                                urlPattern: '/portal/deals/:id',
+                                description: `${deal.kind ?? ''} · ${deal.status ?? ''}`,
+                        }),
+
+                properties: (property: any) =>
+                        mapEntity({
+                                entity: property,
+                                title: property.title,
+                                type: 'property',
+                                urlPattern: '/portal/properties/:id',
+                                description: property.city,
+                        }),
+
+                contracts: (contract: any) =>
+                        mapEntity({
+                                entity: contract,
+                                title: `${contract.type ?? 'Contrato'} · ${contract.status ?? ''}`,
+                                type: 'contract',
+                                urlPattern: '/portal/contracts/:id',
+                                description: contract.project_id?.name,
+                        }),
+
+                partners: (partner: any) =>
+                        mapEntity({
+                                entity: partner,
+                                title: partner.display_name,
+                                type: 'partner',
+                                urlPattern: '/portal/partners',
+                                description: partner.type,
+                        }),
+
+                forms: (form: any) =>
+                        mapEntity({
+                                entity: form,
+                                title: form.name,
+                                type: 'form',
+                                urlPattern: '/portal/forms/:id',
+                                description: form.target,
+                        }),
 
 		os_tasks: (task: any) =>
 			mapEntity({
@@ -114,10 +159,20 @@ export default cachedEventHandler(
 
 			if (
 				!collections ||
-				!Array.isArray(collections) ||
-				collections.every(
-					(collection: string) => !['help_articles', 'os_projects', 'os_tasks', 'os_invoices'].includes(collection),
-				)
+                                !Array.isArray(collections) ||
+                                collections.every((collection: string) =>
+                                        ![
+                                                'help_articles',
+                                                'os_projects',
+                                                'os_tasks',
+                                                'os_invoices',
+                                                'projects',
+                                                'properties',
+                                                'contracts',
+                                                'partners',
+                                                'forms',
+                                        ].includes(collection),
+                                )
 			) {
 				throw new Error('Invalid or missing collections param');
 			}

@@ -1,16 +1,17 @@
 {
 	"private": true,
-	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"start": "nuxt start",
-		"generate": "nuxt generate",
-		"preview": "nuxt preview",
-		"postinstall": "nuxt prepare",
-		"typecheck": "nuxt typecheck",
-		"lint": "eslint --cache .",
-		"format": "prettier --write \"**/*.{md,y?(a)ml,json,vue}\""
-	},
+        "scripts": {
+                "build": "nuxt build",
+                "dev": "nuxt dev",
+                "start": "nuxt start",
+                "generate": "nuxt generate",
+                "preview": "nuxt preview",
+                "postinstall": "nuxt prepare",
+                "typecheck": "nuxt typecheck",
+                "lint": "eslint --cache .",
+                "format": "prettier --write \"**/*.{md,y?(a)ml,json,vue}\"",
+                "import:zoho": "ts-node --project tsconfig.json scripts/importers/zoho.ts"
+        },
 	"devDependencies": {
 		"@iconify-json/material-symbols": "^1.2.17",
 		"@iconify-json/mdi": "^1.2.3",
@@ -31,8 +32,8 @@
 		"vue-tsc": "^2.2.8"
 	},
 	"dependencies": {
-		"@directus/sdk": "^19.1.0",
-		"@formkit/auto-animate": "^0.8.2",
+                "@directus/sdk": "^19.1.0",
+                "@formkit/auto-animate": "^0.8.2",
 		"@headlessui/vue": "^1.7.23",
 		"@nuxt/icon": "^1.11.0",
 		"@nuxt/image": "^1.10.0",
@@ -46,10 +47,13 @@
 		"micromark-extension-gfm": "^3.0.0",
 		"nuxt": "^3.16.1",
 		"stripe": "^17.7.0",
-		"uuid": "^11.1.0",
-		"v-perfect-signature": "^1.4.0",
-		"vue-dompurify-html": "^5.2.0"
-	},
+                "uuid": "^11.1.0",
+                "v-perfect-signature": "^1.4.0",
+                "vue-dompurify-html": "^5.2.0",
+                "xlsx": "^0.18.5",
+                "zod": "^3.23.8",
+                "p-limit": "^5.0.0"
+        },
 	"packageManager": "pnpm@9.6.0",
 	"engines": {
 		"node": ">=18.0.0",

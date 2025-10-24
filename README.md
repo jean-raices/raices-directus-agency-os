@@ -11,6 +11,7 @@
 <p align="center">
   <a href="#introduction"><strong>Introduction</strong></a> ·
   <a href="#features"><strong>⭐ Features</strong></a> ·
+  <a href="#ra%C3%ADces-multi-tenant-extension"><strong>🏢 Raíces Multi-Tenant Extension</strong></a> ·
   <a href="#installation-and-development"><strong>🚧 Installation and Development</strong></a> ·
   <a href="#deployment"><strong>🚢 Deployment</strong></a> ·
   <a href="#-tech-stack"><strong>🧰 Tech Stack</strong></a> ·
@@ -97,6 +98,46 @@ complete their project
 - Clients can view their projects, tasks, and files
 - Clients can pay invoices through Stripe
 - Assign tasks to clients as part of project templates
+
+<br />
+
+---
+
+<br />
+
+# 🏢 Raíces Multi-Tenant Extension
+
+> Transform AgencyOS into a multi-tenant real-estate operating system while preserving 100% compatibility with the original template.
+
+## Key Enhancements
+
+- **Real-estate domain model** – New Directus collections for properties, listings, visits, risk checks, contracts, partner commissions, payouts, and more.
+- **Deal-centric CRM** – Projects now behave as Deals/Opportunities with configurable kinds, pipeline stages, risk scoring, monetary tracking, and property/contact links.
+- **Tenant isolation** – Every business collection carries `tenant_id` + JSONB `extras` for per-tenant customization. Directus Policies (and optional Postgres RLS) restrict users to their tenant rows.
+- **Automation-ready** – Flows bootstrap deals, track stage changes, schedule partner payouts, and forward visit/listing payloads to n8n or other webhook targets.
+- **Front-end upgrades** – Portal boards for deals, property dossiers, contract viewers, partner dashboards, and dynamic form rendering without disturbing existing pages.
+- **Data onboarding** – Opinionated import script converts Zoho Excel exports into contacts, properties, deals, and contracts while preserving unmapped values in `extras`.
+
+## Files & Assets
+
+| Path | Purpose |
+| --- | --- |
+| `.directus/migrations/20250219_raices_multi_tenant.sql` | Forward-only SQL migration that adds multi-tenant columns, indexes, and the full real-estate schema. |
+| `.directus/seeds/20250219_pipelines.sql` | Seeds Captación, Colocación (Renta/Venta), and Servicios pipelines + stages. |
+| `.directus/flows/deal-automations.json` | Flow exports covering deal creation, stage transitions, visit notifications, and listing sync webhooks. |
+| `scripts/importers/zoho.ts` | CLI importer (Directus SDK + XLSX + Zod) for Zoho Excel modules. Writes `zoho-id-map.json` and `zoho-unmatched.json` artifacts. |
+| `layers/portal/**` | Portal UI enhancements (deals board, property/contract views, partner dashboards, dynamic forms). |
+
+## Setup Checklist
+
+1. **Run migrations** – Apply `.directus/migrations/20250219_raices_multi_tenant.sql` (psql or Directus CLI). The script is idempotent and keeps existing collections intact.
+2. **Seed pipelines & amenities** – Execute `.directus/seeds/20250219_pipelines.sql` and populate amenities/forms/partners as needed.
+3. **Import flows** – Upload `.directus/flows/deal-automations.json` via Directus Settings → Flows → Import.
+4. **Policies** – Create Directus Policies enforcing `tenant_id = $CURRENT_USER.tenant_id` and masking PII/banking fields for non-admin roles.
+5. **Configure env** – Add `RAICES_DEFAULT_TENANT_ID`, `N8N_WEBHOOK_VISITS`, and `N8N_WEBHOOK_LISTINGS` to backend environment. Front-end requires matching `NUXT_PUBLIC_DIRECTUS_*` variables.
+6. **Zoho data** – `pnpm import:zoho ./Zoho.xlsx --tenant <uuid>` (requires `DIRECTUS_URL` + `DIRECTUS_SERVER_TOKEN`). Output id maps support incremental reruns.
+
+> ⚠️ `pnpm install` may require registry credentials to pull `xlsx`, `zod`, and `p-limit` in air-gapped environments. Install dependencies where network access is available, then redeploy the updated lockfile.
 
 <br />
 

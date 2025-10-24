@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "directus": "11.1.0",
+  "collections": [
+    {
+      "collection": "projects",
+      "meta": {
+        "icon": "work_history",
+        "display_template": "{{ name }}",
+        "translations": [
+          {
+            "language": "es-ES",
+            "plural": "Deals / Opportunities",
+            "singular": "Deal / Opportunity"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "properties",
+      "meta": {
+        "icon": "location_city",
+        "display_template": "{{ code }} — {{ title }}"
+      },
+      "schema": {
+        "name": "properties",
+        "comment": "Real-estate inventory"
+      }
+    },
+    {
+      "collection": "property_units",
+      "meta": {
+        "icon": "apartment",
+        "display_template": "{{ unit_label }}"
+      }
+    },
+    {
+      "collection": "property_documents",
+      "meta": {
+        "icon": "description",
+        "display_template": "{{ doc_type }}"
+      }
+    },
+    {
+      "collection": "property_services",
+      "meta": {
+        "icon": "plumbing",
+        "display_template": "{{ service_kind }}"
+      }
+    },
+    {
+      "collection": "property_media",
+      "meta": {
+        "icon": "collections",
+        "display_template": "{{ caption }}"
+      }
+    },
+    {
+      "collection": "amenities",
+      "meta": {
+        "icon": "category",
+        "display_template": "{{ name }}"
+      }
+    },
+    {
+      "collection": "property_amenities",
+      "meta": {
+        "icon": "link",
+        "display_template": "{{ property_id.title }}"
+      }
+    },
+    {
+      "collection": "listings",
+      "meta": {
+        "icon": "campaign",
+        "display_template": "{{ portal }}"
+      }
+    },
+    {
+      "collection": "deal_properties",
+      "meta": {
+        "icon": "link",
+        "display_template": "{{ project_id.name }}"
+      }
+    },
+    {
+      "collection": "visit_records",
+      "meta": {
+        "icon": "event",
+        "display_template": "{{ scheduled_at }}"
+      }
+    },
+    {
+      "collection": "risk_checks",
+      "meta": {
+        "icon": "gavel",
+        "display_template": "{{ provider }}"
+      }
+    },
+    {
+      "collection": "contracts",
+      "meta": {
+        "icon": "description",
+        "display_template": "{{ type }}"
+      }
+    },
+    {
+      "collection": "contract_parties",
+      "meta": {
+        "icon": "groups",
+        "display_template": "{{ role }}"
+      }
+    },
+    {
+      "collection": "partners",
+      "meta": {
+        "icon": "handshake",
+        "display_template": "{{ display_name }}"
+      }
+    },
+    {
+      "collection": "partner_commissions",
+      "meta": {
+        "icon": "savings",
+        "display_template": "{{ role }}"
+      }
+    },
+    {
+      "collection": "payouts",
+      "meta": {
+        "icon": "payments",
+        "display_template": "{{ status }}"
+      }
+    },
+    {
+      "collection": "forms",
+      "meta": {
+        "icon": "assignment",
+        "display_template": "{{ name }}"
+      }
+    },
+    {
+      "collection": "form_responses",
+      "meta": {
+        "icon": "article",
+        "display_template": "{{ submitted_at }}"
+      }
+    },
+    {
+      "collection": "deal_stage_history",
+      "meta": {
+        "icon": "timeline",
+        "display_template": "{{ changed_at }}"
+      }
+    },
+    {
+      "collection": "activity_links",
+      "meta": {
+        "icon": "link",
+        "display_template": "{{ activity_id }}"
+      }
+    }
+  ],
+  "notes": "Snapshot focuses on new Raíces collections and updates display labels for projects."
+}

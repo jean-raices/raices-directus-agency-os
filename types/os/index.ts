@@ -14,3 +14,4 @@ export type * from './os-settings';
 export type * from './os-subscription';
 export type * from './os-task';
 export type * from './os-tax-rate';
+export type * from './property';
